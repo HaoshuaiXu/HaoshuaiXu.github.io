@@ -1,0 +1,19 @@
+{% assign limit = include.limit | default: 1000 %}
+{% if site.data.news == empty or site.data.news.size == 0 %}
+<p class="empty"><span class="zh">暂无动态，敬请期待。</span><span class="en">No news yet — stay tuned.</span></p>
+{% else %}
+<table class="news">
+  {% for item in site.data.news limit: limit %}
+  <tr>
+    <th scope="row">
+      <span class="zh">{{ item.date | date: "%Y-%m-%d" }}</span>
+      <span class="en">{{ item.date | date: "%b %-d, %Y" }}</span>
+    </th>
+    <td>
+      <span class="zh">{{ item.zh | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+      <span class="en">{{ item.en | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}

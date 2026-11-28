@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="{{ site.default_lang | default: 'zh' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title_en and page.url != "/" %}{{ page.title_en }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script>
+    /* 在渲染前确定语言与主题，避免闪烁 */
+    (function () {
+      var root = document.documentElement;
+      try {
+        var lang = localStorage.getItem("site-lang");
+        if (lang === "zh" || lang === "en") root.setAttribute("data-lang", lang);
+        var theme = localStorage.getItem("site-theme");
+        if (theme === "light" || theme === "dark") root.setAttribute("data-theme", theme);
+      } catch (e) {}
+      root.setAttribute("lang", root.getAttribute("data-lang") === "en" ? "en" : "zh-CN");
+    })();
+  </script>
+</head>
+<body>
+  {% include header.html %}
+  <main class="container">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

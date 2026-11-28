@@ -1,0 +1,23 @@
+---
+layout: page
+title_zh: 论文发表
+title_en: Publications
+nav_order: 2
+desc_zh: "<sup>#</sup> 共同第一作者 &nbsp; <sup>*</sup> 通讯作者"
+desc_en: "<sup>#</sup> Equal contribution &nbsp; <sup>*</sup> Corresponding author"
+permalink: /publications/
+---
+{% assign by_year = site.data.publications | group_by: "year" | sort: "name" | reverse %}
+{% assign n = 0 %}
+{% if by_year.size == 0 %}
+<p class="empty"><span class="zh">论文即将更新。</span><span class="en">Publications coming soon.</span></p>
+{% endif %}
+{% for group in by_year %}
+<h2 class="year">{{ group.name }}</h2>
+<ol class="pub-list">
+  {% for pub in group.items %}
+    {% assign n = n | plus: 1 %}
+    {% include pub_entry.html pub=pub id=n %}
+  {% endfor %}
+</ol>
+{% endfor %}

@@ -1,0 +1,52 @@
+# ============================================================
+#  站点基础配置 —— 修改这里的信息即可替换为你自己的内容
+# ============================================================
+
+title: "徐豪帅 | Haoshuai Xu"
+description: "大连理工大学经济管理学院博士研究生 · 医疗数据挖掘 / NLP / 知识图谱 / 大语言模型 / 检索增强生成"
+
+# 部署到 GitHub Pages：
+#   - 仓库名为 <用户名>.github.io  → url 填 https://<用户名>.github.io，baseurl 留空
+#   - 其他仓库名（如 homepage）     → baseurl 填 /homepage
+url: "https://haoshuaixu.github.io"
+baseurl: ""
+
+# ---------- 个人信息（中英文） ----------
+author:
+  name_en: "Haoshuai Xu"
+  name_zh: "徐豪帅"
+  title_en: "Ph.D. Student"
+  title_zh: "博士研究生"
+  affiliation_en: "School of Economics and Management, Dalian University of Technology"
+  affiliation_zh: "大连理工大学 经济管理学院"
+  address_en: "Dalian, Liaoning, China"
+  address_zh: "中国 辽宁 大连"
+  avatar: /assets/img/prof_pic.svg     # 换成你的照片，如 /assets/img/me.jpg
+  # cv_pdf: /assets/pdf/cv.pdf         # 把简历放到 assets/pdf/cv.pdf 后取消本行注释，导航栏会出现「简历」
+
+# ---------- 社交 / 学术链接（不需要的留空即可） ----------
+social:
+  # 邮箱拆成两段填写，网页源码里不会出现完整地址，可防垃圾邮件爬虫
+  email_user: "xuhaoshuai"
+  email_domain: "mail.dlut.edu.cn"
+  google_scholar: "https://scholar.google.com/citations?user=OJZWYPEAAAAJ&hl=zh-CN"
+  orcid: ""              # 例如 https://orcid.org/0000-0000-0000-0000
+  github: ""             # 例如 https://github.com/yourname
+  researchgate: ""
+  dblp: ""
+
+# 首页展示的新闻条数
+news_limit: 5
+
+# 默认语言：zh 或 en（访客切换后会记住选择）
+default_lang: zh
+
+markdown: kramdown
+permalink: pretty
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

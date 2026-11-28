@@ -1,0 +1,41 @@
+{% assign pub = include.pub %}
+{% assign pid = include.id %}
+<li class="pub">
+  <div class="pub-badge pub-{{ pub.type | default: 'journal' }}">{{ pub.venue_short | default: pub.type }}</div>
+  <div class="pub-body">
+    <div class="pub-title">
+      {% if pub.url and pub.url != "" %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+    </div>
+    <div class="pub-authors">
+      {%- for a in pub.authors -%}
+        {%- assign clean = a | remove: "*" | remove: "#" | strip -%}
+        {%- if clean == site.author.name_en or clean == site.author.name_zh -%}
+          <strong class="me">{{ clean }}</strong>
+        {%- else -%}
+          {{ clean }}
+        {%- endif -%}
+        {%- if a contains "#" -%}<sup title="Equal contribution">#</sup>{%- endif -%}
+        {%- if a contains "*" -%}<sup title="Corresponding author">*</sup>{%- endif -%}
+        {%- unless forloop.last -%}, {% endunless -%}
+      {%- endfor -%}
+    </div>
+    <div class="pub-venue">
+      <em>{{ pub.venue }}</em>, {{ pub.year }}
+      {% if pub.note and pub.note != "" %}<span class="pub-note">{{ pub.note }}</span>{% endif %}
+    </div>
+    <div class="pub-links">
+      {% if pub.abstract %}<button type="button" class="pub-btn" data-toggle="abs-{{ pid }}">ABS</button>{% endif %}
+      {% if pub.bibtex %}<button type="button" class="pub-btn" data-toggle="bib-{{ pid }}">BIB</button>{% endif %}
+      {% if pub.pdf and pub.pdf != "" %}<a class="pub-btn" href="{% if pub.pdf contains '://' %}{{ pub.pdf }}{% else %}{{ pub.pdf | relative_url }}{% endif %}" target="_blank" rel="noopener">PDF</a>{% endif %}
+      {% if pub.code and pub.code != "" %}<a class="pub-btn" href="{{ pub.code }}" target="_blank" rel="noopener">CODE</a>{% endif %}
+      {% if pub.doi and pub.doi != "" %}<a class="pub-btn" href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
+    </div>
+    {% if pub.abstract %}<div class="pub-panel" id="abs-{{ pid }}" hidden><p>{{ pub.abstract }}</p></div>{% endif %}
+    {% if pub.bibtex %}
+    <div class="pub-panel" id="bib-{{ pid }}" hidden>
+      <button type="button" class="copy-btn"><span class="zh">复制</span><span class="en">Copy</span></button>
+      <pre><code>{{ pub.bibtex | xml_escape }}</code></pre>
+    </div>
+    {% endif %}
+  </div>
+</li>

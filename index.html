@@ -1,0 +1,88 @@
+---
+layout: default
+title_zh: 关于
+title_en: About
+nav_order: 1
+---
+<section class="profile">
+  <div class="profile-text">
+    <h1 class="profile-name">
+      <span class="zh">{{ site.author.name_zh }} <small>{{ site.author.name_en }}</small></span>
+      <span class="en">{{ site.author.name_en }}</span>
+    </h1>
+    <p class="profile-meta">
+      <span class="zh">{{ site.author.title_zh }} · {{ site.author.affiliation_zh }}</span>
+      <span class="en">{{ site.author.title_en }} · {{ site.author.affiliation_en }}</span>
+    </p>
+
+    <!-- ===== 个人简介：直接修改下面两段 ===== -->
+    <div class="bio zh">
+      <p>
+        我目前是<a href="https://sem.dlut.edu.cn/" target="_blank" rel="noopener">大连理工大学经济管理学院</a>的博士研究生，
+        导师为 <strong>郭崇慧</strong>教授。我的研究关注如何利用人工智能技术从海量医疗数据中挖掘有价值的知识，
+        以支持临床决策与医疗管理。
+      </p>
+      <p>
+        主要研究方向包括：<strong>医疗数据挖掘</strong>、<strong>自然语言处理</strong>、
+        <strong>知识图谱</strong>、<strong>信息抽取</strong>、<strong>大语言模型</strong>以及<strong>检索增强生成</strong>。
+      </p>
+    </div>
+    <div class="bio en">
+      <p>
+        I am a Ph.D. student at the
+        <a href="https://sem.dlut.edu.cn/" target="_blank" rel="noopener">School of Economics and Management, Dalian University of Technology</a>,
+        advised by Prof. <strong>Chonghui Guo</strong>. My research focuses on leveraging AI to discover valuable knowledge
+        from large-scale medical data to support clinical decision-making and healthcare management.
+      </p>
+      <p>
+        My research interests include <strong>medical data mining</strong>, <strong>natural language processing</strong>,
+        <strong>knowledge graphs</strong>, <strong>information extraction</strong>, <strong>large language models</strong>, and <strong>retrieval-augmented generation (RAG)</strong>.
+      </p>
+    </div>
+
+    <ul class="tags">
+      <li><span class="zh">医疗数据挖掘</span><span class="en">Medical Data Mining</span></li>
+      <li><span class="zh">自然语言处理</span><span class="en">NLP</span></li>
+      <li><span class="zh">知识图谱</span><span class="en">Knowledge Graph</span></li>
+      <li><span class="zh">信息抽取</span><span class="en">Information Extraction</span></li>
+      <li><span class="zh">大语言模型</span><span class="en">Large Language Models</span></li>
+      <li><span class="zh">检索增强生成</span><span class="en">Retrieval-Augmented Generation</span></li>
+    </ul>
+  </div>
+
+  <aside class="profile-card">
+    <img class="avatar" src="{{ site.author.avatar | relative_url }}" alt="{{ site.author.name_en }}">
+    <p class="profile-addr">
+      <span class="zh">{{ site.author.address_zh }}</span><span class="en">{{ site.author.address_en }}</span>
+    </p>
+    {% include social.html %}
+  </aside>
+</section>
+
+<section class="section">
+  <h2 class="section-title">
+    <span class="zh">新闻动态</span><span class="en">News</span>
+    {% if site.data.news.size > site.news_limit %}
+    <a class="more" href="{{ '/news/' | relative_url }}"><span class="zh">全部 →</span><span class="en">All →</span></a>
+    {% endif %}
+  </h2>
+  {% include news_list.html limit=site.news_limit %}
+</section>
+
+<section class="section">
+  <h2 class="section-title">
+    <span class="zh">代表性论文</span><span class="en">Selected Publications</span>
+    <a class="more" href="{{ '/publications/' | relative_url }}"><span class="zh">全部 →</span><span class="en">All →</span></a>
+  </h2>
+  {% assign selected = site.data.publications | where: "selected", true %}
+  {% if selected.size > 0 %}
+  <ol class="pub-list">
+    {% for pub in selected %}
+      {% capture sid %}sel-{{ forloop.index }}{% endcapture %}
+      {% include pub_entry.html pub=pub id=sid %}
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="empty"><span class="zh">论文即将更新。</span><span class="en">Publications coming soon.</span></p>
+  {% endif %}
+</section>

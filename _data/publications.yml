@@ -1,0 +1,69 @@
+# ============================================================
+#  论文列表 —— 列表为空时页面显示「暂无论文」
+# ============================================================
+# 字段说明：
+#   title      论文标题（必填）
+#   authors    作者列表；与 _config.yml 中 name_en / name_zh 相同的名字会自动加粗
+#              名字后可加 * 表示通讯作者、# 表示共同一作，例如 "Haoshuai Xu#"
+#   venue      期刊/会议全称；venue_short 为左侧徽标显示的缩写
+#   year       年份（用于分组）
+#   type       journal / conference / preprint / under_review
+#   selected   true 则显示在首页「代表性论文」
+#   pdf / code / doi / url   可选链接；pdf 可写站内路径如 /assets/pdf/xxx.pdf
+#   abstract   可选摘要（点击 ABS 展开）
+#   bibtex     可选 BibTeX（点击 BIB 展开，可一键复制）
+#   note       可选备注，如 "CCF-A" "SSCI 一区" "Oral"
+#
+# 添加论文：删掉文件末尾的 []，参考下面的示例格式（去掉行首的 # ）
+#
+# - title: "Example Paper Title A: Medical Knowledge Graph Construction with Large Language Models"
+#   authors: ["Haoshuai Xu", "Coauthor B", "Advisor C*"]
+#   venue: "Example Journal of Biomedical Informatics"
+#   venue_short: "Journal"
+#   year: 2026
+#   type: journal
+#   selected: true
+#   note: "示例 / Example"
+#   pdf: ""
+#   code: ""
+#   doi: ""
+#   abstract: >
+#     This is a placeholder abstract. Replace it with the real abstract of your paper.
+#     这是一段占位摘要，请替换为论文的真实摘要。
+#   bibtex: |
+#     @article{example2026a,
+#       title   = {Example Paper Title A},
+#       author  = {Haoshuai Xu and Coauthor B and Advisor C},
+#       journal = {Example Journal},
+#       year    = {2026}
+#     }
+#
+# - title: "Example Paper Title B: Information Extraction from Clinical Text"
+#   authors: ["Coauthor D#", "Haoshuai Xu#", "Advisor C*"]
+#   venue: "Proceedings of the Example Conference"
+#   venue_short: "Conf."
+#   year: 2025
+#   type: conference
+#   selected: true
+#   note: "示例 / Example"
+#   code: ""
+#   abstract: >
+#     Placeholder abstract for a conference paper.
+#   bibtex: |
+#     @inproceedings{example2025b,
+#       title     = {Example Paper Title B},
+#       author    = {Coauthor D and Haoshuai Xu and Advisor C},
+#       booktitle = {Proceedings of the Example Conference},
+#       year      = {2025}
+#     }
+#
+# - title: "Example Paper Title C: A Survey of LLMs for Healthcare Data Mining"
+#   authors: ["Haoshuai Xu", "Advisor C*"]
+#   venue: "arXiv preprint"
+#   venue_short: "arXiv"
+#   year: 2025
+#   type: preprint
+#   selected: false
+#   url: ""
+
+[]
